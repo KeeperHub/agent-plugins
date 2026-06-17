@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hermes-plugin-keeperhub"
+name = "keeperhub-hermes-plugin"
 version = "1.0.0"
 description = "Hermes Agent plugin for KeeperHub — manage and run on-chain automation workflows via the KeeperHub MCP API (kh_* tools)."
 readme = "README.md"
@@ -20,8 +20,8 @@ dev = ["pytest>=8"]
 [project.urls]
 Homepage = "https://keeperhub.com"
 Documentation = "https://docs.keeperhub.com"
-Repository = "https://github.com/KeeperHub/hermes-plugin-keeperhub"
-Issues = "https://github.com/KeeperHub/hermes-plugin-keeperhub/issues"
+Repository = "https://github.com/KeeperHub/hermes-plugin"
+Issues = "https://github.com/KeeperHub/hermes-plugin/issues"
 
 # Hermes discovers pip-installed plugins via this entry-point group. The value
 # MUST be a MODULE path (no ":register" suffix): Hermes' loader resolves the

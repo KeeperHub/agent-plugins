@@ -1,13 +1,13 @@
 name: release-pypi
 
-# Publishes hermes-plugin-keeperhub to PyPI via trusted publishing (OIDC).
+# Publishes keeperhub-hermes-plugin to PyPI via trusted publishing (OIDC).
 # Triggered by a version tag, e.g.:
 #   git tag v1.0.0 && git push origin v1.0.0
 #
 # ONE-TIME SETUP (PyPI supports pending publishers — do this BEFORE first release):
 #   On pypi.org: Your projects -> Publishing -> Add a pending publisher ->
-#     PyPI project name: hermes-plugin-keeperhub
-#     Owner: KeeperHub   Repository: hermes-plugin-keeperhub
+#     PyPI project name: keeperhub-hermes-plugin
+#     Owner: KeeperHub   Repository: hermes-plugin
 #     Workflow name: release-pypi.yml   Environment: pypi
 #   Create the matching `pypi` environment under repo Settings -> Environments.
 

@@ -1,6 +1,6 @@
 """Directory-plugin entry point (no-pip install path).
 
-When installed via `hermes plugins install KeeperHub/hermes-plugin-keeperhub`,
+When installed via `hermes plugins install KeeperHub/hermes-plugin`,
 Hermes clones this repo into ~/.hermes/plugins/keeperhub/ and loads THIS file as
 the plugin module, reading `register` off it. The relative import resolves the
 bundled `keeperhub_plugin` subpackage from the cloned directory — no pip, no

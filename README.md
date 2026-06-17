@@ -1,4 +1,4 @@
-# hermes-plugin-keeperhub
+# keeperhub-hermes-plugin
 
 A [Hermes](https://github.com/NousResearch/hermes-agent) agent plugin for
 [KeeperHub](https://keeperhub.com) — gives your agent `kh_*` tools to manage and
@@ -10,13 +10,13 @@ run on-chain automation workflows, browse templates and protocol actions, and
 **Recommended — Hermes plugin manager (no pip needed):**
 
 ```bash
-hermes plugins install KeeperHub/hermes-plugin-keeperhub --enable
+hermes plugins install KeeperHub/hermes-plugin --enable
 ```
 
 **Or via pip / PyPI:**
 
 ```bash
-pip install hermes-plugin-keeperhub
+pip install keeperhub-hermes-plugin
 ```
 then enable it in your Hermes profile `~/.hermes/config.yaml`:
 ```yaml
