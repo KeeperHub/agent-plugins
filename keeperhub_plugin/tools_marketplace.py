@@ -5,9 +5,9 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from keeperhub_plugin.client import get_client
-from keeperhub_plugin.config import resolve_api_key
-from keeperhub_plugin.tools_shared import (
+from .client import get_client
+from .config import resolve_api_key
+from .tools_shared import (
     TOOLSET,
     NOT_FOUND_RE,
     as_record,

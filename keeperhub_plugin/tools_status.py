@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from keeperhub_plugin.client import get_client
-from keeperhub_plugin.config import SUPPORTED_ENV_VARS, is_likely_valid_api_key, resolve_api_key
-from keeperhub_plugin.tools_shared import TOOLSET, ok_json
+from .client import get_client
+from .config import SUPPORTED_ENV_VARS, is_likely_valid_api_key, resolve_api_key
+from .tools_shared import TOOLSET, ok_json
 
 
 def register_status_tool(ctx: Any) -> None:

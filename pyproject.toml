@@ -20,8 +20,8 @@ dev = ["pytest>=8"]
 [project.urls]
 Homepage = "https://keeperhub.com"
 Documentation = "https://docs.keeperhub.com"
-Repository = "https://github.com/KeeperHub/agent-plugins"
-Issues = "https://github.com/KeeperHub/agent-plugins/issues"
+Repository = "https://github.com/KeeperHub/hermes-plugin-keeperhub"
+Issues = "https://github.com/KeeperHub/hermes-plugin-keeperhub/issues"
 
 # Hermes discovers pip-installed plugins via this entry-point group. The value
 # MUST be a MODULE path (no ":register" suffix): Hermes' loader resolves the
@@ -39,3 +39,8 @@ include = ["keeperhub_plugin*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# importlib mode imports test files by path and does NOT walk up into the repo
+# root as a package — required because the root __init__.py is the Hermes
+# directory-plugin entry (a relative-import module) and must not be imported by
+# the test collector.
+addopts = "--import-mode=importlib"

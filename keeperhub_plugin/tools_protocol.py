@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from keeperhub_plugin.tools_shared import TOOLSET, as_record, compact, fenced_json, run_mcp
+from .tools_shared import TOOLSET, as_record, compact, fenced_json, run_mcp
 
 _PROTOCOLS = ("aave", "morpho", "chronicle", "chainlink", "uniswap", "compound", "lido", "maker")
 
