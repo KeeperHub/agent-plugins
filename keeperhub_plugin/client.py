@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 MCP_URL = "https://app.keeperhub.com/mcp"
 MCP_PROTOCOL_VERSION = "2024-11-05"
-CLIENT_NAME = "hermes-plugin-keeperhub"
+CLIENT_NAME = "keeperhub-hermes-plugin"
 CLIENT_VERSION = "1.0.0"
 
 
