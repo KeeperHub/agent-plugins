@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from keeperhub_plugin.tools_shared import TOOLSET, as_record, compact, fenced_json, run_mcp
+from .tools_shared import TOOLSET, as_record, compact, fenced_json, run_mcp
 
 _WRITE_WARNING = (
     "⚠️ Submits an on-chain transaction using your KeeperHub wallet. Verify all parameters before invoking."

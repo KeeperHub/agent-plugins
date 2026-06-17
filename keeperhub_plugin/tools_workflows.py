@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from keeperhub_plugin.tools_shared import (
+from .tools_shared import (
     TOOLSET,
     as_record,
     compact,

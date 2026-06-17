@@ -7,8 +7,8 @@ import logging
 import re
 from typing import Any, Callable
 
-from keeperhub_plugin.client import KeeperHubClient, get_client
-from keeperhub_plugin.config import resolve_api_key
+from .client import KeeperHubClient, get_client
+from .config import resolve_api_key
 
 logger = logging.getLogger(__name__)
 

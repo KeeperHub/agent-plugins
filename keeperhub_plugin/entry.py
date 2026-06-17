@@ -13,16 +13,16 @@ import logging
 import os
 from typing import Any
 
-from keeperhub_plugin.tools_execution import register_execution_tools
-from keeperhub_plugin.tools_generate import register_generate_tools
-from keeperhub_plugin.tools_integrations import register_integration_tools
-from keeperhub_plugin.tools_marketplace import register_marketplace_tools
-from keeperhub_plugin.tools_plugins import register_plugin_tools
-from keeperhub_plugin.tools_protocol import register_protocol_tools
-from keeperhub_plugin.tools_direct import register_direct_tools
-from keeperhub_plugin.tools_status import register_status_tool
-from keeperhub_plugin.tools_templates import register_template_tools
-from keeperhub_plugin.tools_workflows import register_workflow_tools
+from .tools_execution import register_execution_tools
+from .tools_generate import register_generate_tools
+from .tools_integrations import register_integration_tools
+from .tools_marketplace import register_marketplace_tools
+from .tools_plugins import register_plugin_tools
+from .tools_protocol import register_protocol_tools
+from .tools_direct import register_direct_tools
+from .tools_status import register_status_tool
+from .tools_templates import register_template_tools
+from .tools_workflows import register_workflow_tools
 
 logger = logging.getLogger(__name__)
 
