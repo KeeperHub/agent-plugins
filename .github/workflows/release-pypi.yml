@@ -1,0 +1,61 @@
+name: release-pypi
+
+# Publishes hermes-plugin-keeperhub (hermes/keeperhub) to PyPI via trusted
+# publishing (OIDC). Triggered by a tag, e.g.:
+#   git tag py-hermes-v1.0.0 && git push origin py-hermes-v1.0.0
+#
+# ONE-TIME SETUP (PyPI supports pending publishers — do this BEFORE first release):
+#   On pypi.org: Your projects -> Publishing -> Add a pending publisher ->
+#     PyPI project name: hermes-plugin-keeperhub
+#     Owner: KeeperHub   Repository: agent-plugins
+#     Workflow name: release-pypi.yml   Environment: pypi
+#   Create the matching `pypi` environment under repo Settings -> Environments.
+
+on:
+  push:
+    tags:
+      - "py-hermes-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only publish from a py-hermes-v* tag. A manual workflow_dispatch (which can
+    # run from any branch) must not push a release to PyPI.
+    if: startsWith(github.ref, 'refs/tags/py-hermes-v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # required for PyPI trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches pyproject version
+        working-directory: hermes/keeperhub
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          tag="${REF_NAME#py-hermes-v}"
+          ver="$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")"
+          echo "tag=$tag pyproject=$ver"
+          if [ "$tag" != "$ver" ]; then
+            echo "::error::tag py-hermes-v$tag does not match pyproject version $ver"
+            exit 1
+          fi
+      - name: Build sdist and wheel
+        working-directory: hermes/keeperhub
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: hermes/keeperhub/dist

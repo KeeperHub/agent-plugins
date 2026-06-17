@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-plugin-keeperhub"
+version = "1.0.0"
+description = "Hermes Agent plugin for KeeperHub — manage and run on-chain automation workflows via the KeeperHub MCP API (kh_* tools)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "KeeperHub" }]
+keywords = ["hermes", "hermes-agent", "keeperhub", "mcp", "web3", "defi", "automation"]
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://keeperhub.com"
+Documentation = "https://docs.keeperhub.com"
+Repository = "https://github.com/KeeperHub/agent-plugins"
+Issues = "https://github.com/KeeperHub/agent-plugins/issues"
+
+# Hermes discovers pip-installed plugins via this entry-point group. The value
+# MUST be a MODULE path (no ":register" suffix): Hermes' loader resolves the
+# register function with getattr(ep.load(), "register") — a module exposes
+# `register`, a bare function does not, so the ":register" form is silently
+# skipped (see hermes_cli.plugins._load_plugin). keeperhub_plugin.entry exposes
+# register(ctx) at module level.
+[project.entry-points."hermes_agent.plugins"]
+keeperhub = "keeperhub_plugin.entry"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["keeperhub_plugin*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
